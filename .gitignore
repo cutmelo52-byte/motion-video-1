@@ -1,0 +1,21 @@
+node_modules/
+out/
+build/
+.remotion/
+*.mp4
+*.mov
+*.wav
+
+# Keep local personal media assets out of Git (repo contains the reusable engine & skill)
+public/audio/*.mp3
+public/audio/*.mpeg
+public/audio/*.m4a
+public/photos/*.jpg
+public/photos/*.jpeg
+public/photos/*.png
+!public/audio/.gitkeep
+!public/photos/.gitkeep
+
+.DS_Store
+Thumbs.db
+*.log

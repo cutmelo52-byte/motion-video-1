@@ -1,0 +1,25 @@
+{
+  "name": "mixed-media-lyric-studio",
+  "version": "1.0.0",
+  "description": "Modular Mixed-Media Digital OS & Analog Scrapbook Remotion Lyric Video Studio (1:1, 4:3, 9:16 · 60fps)",
+  "private": true,
+  "scripts": {
+    "start": "remotion studio",
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "typecheck": "tsc --noEmit",
+    "render": "remotion render src/index.ts JuunUltimateShowcase out/juun-ultimate-showcase-1x1.mp4 --codec=h264 --pixel-format=yuv420p --crf=16 --jpeg-quality=95",
+    "render:demo": "remotion render src/index.ts JuunUltimateShowcase out/juun-ultimate-demo.mp4 --codec=h264 --pixel-format=yuv420p --scale=0.667 --crf=20"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}
