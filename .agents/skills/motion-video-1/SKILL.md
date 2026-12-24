@@ -1,20 +1,21 @@
 ---
-name: mixed-media-lyric-video
+name: motion-video-1
 description: >-
   Create viral Mixed-Media Digital OS & Analog Scrapbook lyric videos (1:1, 4:3, or 9:16 at 60fps
   in Remotion) from user photos and an audio track using the modular studio at
-  D:\Projects\mixed-media-lyric-studio. Use when the user wants an aesthetic mixed-media fan edit,
-  scrapbook/polaroid edit, Google Search / Apple Notes / IG Notes / Spotify / Pinterest / Google
-  Maps / Photobooth / Magazine Depth cutout lyric video, or wants to add a new preset or render an MP4.
+  D:\Projects\motion-video-1. Use whenever the user asks for "motion-video-1" or "motion video 1",
+  or wants an aesthetic mixed-media fan edit, scrapbook/polaroid edit, Google Search / Apple Notes /
+  IG Notes / Spotify / Pinterest / Google Maps / Photobooth / Magazine Depth cutout lyric video, or
+  wants to add a new preset or render an MP4.
 ---
 
-# Mixed-Media Lyric Video Studio Skill
+# Motion Video 1 — Mixed-Media Lyric Studio Skill
 
-Use the pre-built modular Remotion studio at `D:\Projects\mixed-media-lyric-studio` directly. Reuse and compose from the 14 existing scene modules in `src/scenes/` rather than rebuilding from scratch.
+Use the pre-built modular Remotion studio at `D:\Projects\motion-video-1` directly. Reuse and compose from the 14 existing scene modules in `src/scenes/` rather than rebuilding from scratch.
 
 ## Fixed Project Paths & Helpers
 
-- **Project root:** `D:\Projects\mixed-media-lyric-studio`
+- **Project root:** `D:\Projects\motion-video-1`
 - **Remotion entry & Root:** `src/index.ts`, `src/Root.tsx`
 - **Core types & dimensions:** `src/types.ts` (`1:1` 1080×1080, `4:3` 1440×1080, `9:16` 1080×1920)
 - **Presets directory:** `src/presets/` (reference: `src/presets/juunYouLany.ts`)
@@ -59,15 +60,15 @@ Always follow these rules unless the user explicitly overrides them:
 
 ### 1. Prepare Media & Verify Exact Vocal Timestamps
 
-1. Copy the user's audio file into `D:\Projects\mixed-media-lyric-studio\public\audio\<slug>.mp3`.
+1. Copy the user's audio file into `D:\Projects\motion-video-1\public\audio\<slug>.mp3`.
 2. Slice focused 10–15s MP3 clips around the target chorus/bridge and listen directly with `read_file` to lock every scene boundary and key word to ~0.05–0.1s precision.
 3. Run photo prep (and inspect cropped outputs with `read_file`):
    ```powershell
-   Set-Location 'D:\Projects\mixed-media-lyric-studio'; python scripts/prepare-photos.py <slug> <heroIdx> "<img1>" "<img2>" ...
+   Set-Location 'D:\Projects\motion-video-1'; python scripts/prepare-photos.py <slug> <heroIdx> "<img1>" "<img2>" ...
    ```
 4. If waveform/audio envelope is needed, run:
    ```powershell
-   Set-Location 'D:\Projects\mixed-media-lyric-studio'; python scripts/extract-audio-energy.py "public/audio/<slug>.mp3" <startSec> <durationSec>
+   Set-Location 'D:\Projects\motion-video-1'; python scripts/extract-audio-energy.py "public/audio/<slug>.mp3" <startSec> <durationSec>
    ```
 
 ### 2. Create Preset & Register Composition
@@ -76,7 +77,7 @@ Always follow these rules unless the user explicitly overrides them:
 2. Add a new preset file `src/presets/<slug>.ts`, wire selected scene modules in a composition, and register `<Composition id="<PascalName>" ... />` in `src/Root.tsx`.
 3. Verify zero TypeScript errors:
    ```powershell
-   Set-Location 'D:\Projects\mixed-media-lyric-studio'; npm run typecheck
+   Set-Location 'D:\Projects\motion-video-1'; npm run typecheck
    ```
 
 ### 3. Preview First, Then Render Full Quality
@@ -84,6 +85,6 @@ Always follow these rules unless the user explicitly overrides them:
 - **Default to preview-first:** Let the user review in Remotion Studio (`npm run start`) or inspect verification stills (`npx remotion still ... --frame=N`) before rendering the full MP4, especially for cursor positions and Magazine Depth alignment.
 - When the user approves rendering, export full-quality H.264 MP4:
   ```powershell
-  Set-Location 'D:\Projects\mixed-media-lyric-studio'; npx remotion render src/index.ts <PascalName> out/<slug>-1x1.mp4 --codec=h264 --pixel-format=yuv420p --crf=15 --jpeg-quality=96
+  Set-Location 'D:\Projects\motion-video-1'; npx remotion render src/index.ts <PascalName> out/<slug>-1x1.mp4 --codec=h264 --pixel-format=yuv420p --crf=15 --jpeg-quality=96
   ```
 - Inspect the rendered MP4 or key frames with `read_file` and return a clickable `file:///` link (plus posting captions/hashtags if requested).

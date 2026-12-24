@@ -1,8 +1,8 @@
-# Mixed-Media Lyric Studio
+# Motion Video 1 (Mixed-Media Lyric Studio)
 
 Modular **Remotion + React + TypeScript** motion-graphics engine for creating viral **Digital OS & Analog Scrapbook** lyric edits (`1:1`, `4:3`, `9:16` · 60fps · pure GPU · zero jitter).
 
-Built with an accompanying **Antigravity Skill** at `.agents/skills/mixed-media-lyric-video/SKILL.md`.
+Built with an accompanying **Antigravity Skill** at `.agents/skills/motion-video-1/SKILL.md`.
 
 ## Included 14 Modular Scene Blocks (`src/scenes/`)
 
